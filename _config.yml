@@ -125,7 +125,7 @@ jekyll_admin:
 # Tailwind CSS & PostCSS
 tailwind:
   input: assets/css/tailwind.css
-  output: assets/css/app.css
+  output: _site/assets/css/app.css
   minify: true
 
 postcss:
@@ -235,6 +235,7 @@ jekyll-spaceship:
 # Exclude Files & Directories
 # ==============================================================================
 exclude:
+  - test
   - Gemfile
   - Gemfile.lock
   - README.md

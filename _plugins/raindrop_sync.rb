@@ -80,8 +80,8 @@ module Jekyll
                 fetched_items.concat(items)
                 page += 1
               else
-                Jekyll.logger.error "RaindropGenerator:", "Failed to fetch from Raindrop (Page: #{page}). Code: #{response.code}, Body: #{response.body}"
-                break
+                # Discard incomplete pagination and use the existing cache below.
+                raise "Failed to fetch from Raindrop (Page: #{page}). Code: #{response.code}"
               end
             end
 

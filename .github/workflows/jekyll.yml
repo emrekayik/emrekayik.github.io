@@ -35,14 +35,17 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "18"
+          node-version: "22"
           cache: "npm"
 
       - name: Install Ruby dependencies
         run: bundle install
 
       - name: Install NPM dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Test Raindrop sync
+        run: bundle exec ruby test/raindrop_sync_test.rb
 
       - name: Build with Jekyll
         run: bundle exec jekyll build
