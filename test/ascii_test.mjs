@@ -21,17 +21,17 @@ for (const [name, hashes] of Object.entries(fixture.pieces)) {
     });
 }
 
-test('night coast reuses fixed distances instead of calculating square roots every frame', async () => {
+test('night coast initialization avoids repeating terrain noise for every cell', async () => {
     const piece = await load['night-coast']();
-    const frame = piece.default();
-    const sqrt = Math.sqrt;
+    const imul = Math.imul;
     let calls = 0;
-    Math.sqrt = value => { calls++; return sqrt(value); };
+    Math.imul = (a, b) => { calls++; return imul(a, b); };
     try {
-        frame(0, { color: new Uint8Array(piece.meta.cols * piece.meta.rows) });
-        frame(1, { color: new Uint8Array(piece.meta.cols * piece.meta.rows) });
-        assert.equal(calls, 0);
-    } finally { Math.sqrt = sqrt; }
+        piece.default();
+        // Unmodified upstream performs 17,985,975 multiplications here.
+        // The column/tree cache and sky-only haze use 7,870,443.
+        assert.ok(calls < 8_000_000, `initialization work exceeded noise budget: ${calls}`);
+    } finally { Math.imul = imul; }
 });
 
 function canvasEnvironment() {

@@ -17,12 +17,11 @@ Local changes:
   per-cell clears on those full paints; dirty-frame erasing is unchanged. This
   removes 20,000 extra canvas clear/fill calls for a 200x100 scene's first paint.
   A fixed scene ground color is parsed once instead of on every frame.
-- `pieces/night-coast.js` caches terrain/tree profiles, fixed moon/lamp distances,
-  fixed light falloff and reflection profiles in Float64 arrays. Sky noise is
-  computed only for sky rows. Dynamic clouds, waves, stars and the lighthouse
-  remain animated. Resolution, palettes, default 15fps, visibility pausing,
-  reduced-motion support and responsive sizing are retained. Additional lighting
-  arrays consume about 1.28MB for the active night-coast scene.
+- `pieces/night-coast.js` computes terrain profiles once per column and tree
+  instead of for each row/cell; sky noise is computed only for sky rows. Float64
+  profile caches retain the original precision. Per-frame wave/cloud/lighthouse
+  formulas are unchanged. Resolution, palettes, default 15fps, visibility pausing,
+  reduced-motion support and responsive sizing are retained.
 - `banners/` contains the original animated SVG bytes, including both color schemes
   and both responsive sizes; it does not turn the animations into still images.
 
@@ -44,10 +43,11 @@ node scripts/benchmark-ascii.mjs /path/to/original/night-coast.js
 
 The script verifies the original's SHA-256 and alternates five samples, each with
 100 warmup and 240 measured frames at 15fps timestamps. Short local timing runs varied with JIT warmup and machine load, so they are
-not used as a browser speedup claim. A deterministic call-count comparison at
-1 second with the original piece reduced square-root calls from 39,870 to zero
-and exponential calls from 99,835 to 39,045 per frame, while character and color
-hashes remained identical. The canvas first-paint test verifies that redundant
-per-cell background clears are removed. Node factory/frame timings do not measure
-canvas rasterization, TBT, LCP or a Lighthouse score; validate browser performance
-separately with a fixed scene.
+not used as a browser speedup claim. The final local run measured median factory
+initialization 83.30ms upstream vs 30.25ms local, but this is one Node sample.
+A deterministic counter verified that initialization hash/noise multiplications
+fell from 17,985,975 to 7,870,443 (about 56% fewer); character and color hashes
+remain identical. The canvas first-paint test verifies that redundant per-cell
+background clears are removed. Node timings do not measure canvas rasterization,
+TBT, LCP or a Lighthouse score; validate browser performance separately with a
+fixed scene.
