@@ -65,7 +65,7 @@ export function initDrawer(doc = document) {
 }
 
 // Loading and painting the page takes priority; decorative work uses idle slots.
-export function initAsciiArt(doc = document, load = () => import('https://ascii.rest/ascii.js')) {
+export function initAsciiArt(doc = document, load = () => import('../vendor/ascii-rest/ascii.js')) {
     const elements = [...doc.querySelectorAll('ascii-art[data-ascii-piece], ascii-art[data-ascii-pieces]')];
     if (!elements.length) return;
     const win = doc.defaultView;

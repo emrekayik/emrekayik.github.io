@@ -236,6 +236,7 @@ jekyll-spaceship:
 # ==============================================================================
 exclude:
   - test
+  - scripts
   - Gemfile
   - Gemfile.lock
   - README.md

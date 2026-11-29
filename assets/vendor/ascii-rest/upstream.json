@@ -1,0 +1,76 @@
+{
+  "retrieved": "2026-11-29",
+  "repository": "https://github.com/bas3line/ascii",
+  "repository_head_at_retrieval": "9ba5ab14a1946dc1ab875d5c456203079854bdcf",
+  "note": "Hashes describe served originals before local patches; repository HEAD is provenance, not a claim that CDN output was built from that revision.",
+  "files": {
+    "ascii.js": {
+      "url": "https://ascii.rest/ascii.js",
+      "sha256": "270595603e0ad7959ccb71f7df180b33f8b5a80052a24d6c479d47fecd627862"
+    },
+    "mount.js": {
+      "url": "https://ascii.rest/mount.js",
+      "sha256": "0d4f0d2d6e1cd13125e67bf2bd4270061c2efeb9fca1135fde4f3e807ea2e27c"
+    },
+    "width.js": {
+      "url": "https://ascii.rest/width.js",
+      "sha256": "e459ab971aeb6caf6b4397f6b7dfac003f288c9d6fee3b4539d1b2494afd0165"
+    },
+    "banner.js": {
+      "url": "https://ascii.rest/banner.js",
+      "sha256": "eb9bf6d8db6a69a23dba76b3df7eb98877c4aafd9fe1e530087bb123ff19fa33"
+    },
+    "pieces/saturn-rise.js": {
+      "url": "https://ascii.rest/pieces/saturn-rise.js",
+      "sha256": "eeb6e7880c8cd623ea7164e6707463e1c80e0cc935137b5be458089d8a3d25e5"
+    },
+    "pieces/earthrise.js": {
+      "url": "https://ascii.rest/pieces/earthrise.js",
+      "sha256": "743bc45dd6baf0e44618928aafe36342a478d18c3ac0fda834893d2e760de35e"
+    },
+    "pieces/jungle-falls.js": {
+      "url": "https://ascii.rest/pieces/jungle-falls.js",
+      "sha256": "61be7181bbd438343f599d8c49ee7be5313e1663fb8b195db0fafa8b25784ccf"
+    },
+    "pieces/night-coast.js": {
+      "url": "https://ascii.rest/pieces/night-coast.js",
+      "sha256": "d08647b56db9ab0732399c5b6a6a7f47248ca93f6eeaf8226acde24074b0e18a"
+    },
+    "pieces/ocean-sunset.js": {
+      "url": "https://ascii.rest/pieces/ocean-sunset.js",
+      "sha256": "1cc4f30472cf188775a0d6594a650733262e40006228874b633429d39342fffe"
+    },
+    "pieces/alpine-dawn.js": {
+      "url": "https://ascii.rest/pieces/alpine-dawn.js",
+      "sha256": "4b0a73208a15e3aa38618d11000be8708f98eb3d0e46b41d37b3610085b75da3"
+    },
+    "pieces/cat.js": {
+      "url": "https://ascii.rest/pieces/cat.js",
+      "sha256": "46cc73637ee273bed99208ddcc1257ae4f1fd9b3bf6fbcc119dbd3f1882ab3d1"
+    },
+    "fonts/ascii-rest-mono.woff2": {
+      "url": "https://ascii.rest/fonts/ascii-rest-mono.woff2",
+      "sha256": "b51e005ac29f7701289851d1e47eb051a7077da41bdb1ae8c6b4536a6dfaf3e4"
+    },
+    "banners/mobile-dark.svg": {
+      "url": "https://ascii.rest/banner/EMRE%20KAYIK%20..dark.svg?color=3fb950&speed=fast&tagline=AI%2C%20Web%2C%20Mobil%20ve%20Daha%20Fazlas%C4%B1...",
+      "sha256": "682b3181c1d237cace84de0d1c25e50138ccfdf88c3e889fd41e466703327286"
+    },
+    "banners/mobile-light.svg": {
+      "url": "https://ascii.rest/banner/EMRE%20KAYIK%20..svg?color=3fb950&speed=fast&tagline=AI%2C%20Web%2C%20Mobil%20ve%20Daha%20Fazlas%C4%B1...",
+      "sha256": "36b4cee01d7c716c570e66d85dec3813e39846eceb37e296e72d274fa2f499c5"
+    },
+    "banners/desktop-dark.svg": {
+      "url": "https://ascii.rest/banner/EMRE%20KAYIK%20..dark.svg?color=3fb950&speed=fast&font=wide&tagline=AI%2C%20Web%2C%20Mobil%20ve%20Daha%20Fazlas%C4%B1...&size=l",
+      "sha256": "f038659668a37504147a1f4e0c464111d24189d3f28534ae898fccc9dad05b95"
+    },
+    "banners/desktop-light.svg": {
+      "url": "https://ascii.rest/banner/EMRE%20KAYIK%20..svg?color=3fb950&speed=fast&font=wide&tagline=AI%2C%20Web%2C%20Mobil%20ve%20Daha%20Fazlas%C4%B1...&size=l",
+      "sha256": "4fee029989f0f87f76cd2d7b3e2e694c38d847e686a4dc357c0e841832f2ac22"
+    },
+    "library.js": {
+      "url": "https://ascii.rest/library.js",
+      "sha256": "a0897979da66937c1b9af1b7acb5d9293b44358968f5e2911aeab7a4edb08387"
+    }
+  }
+}
