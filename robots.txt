@@ -6,3 +6,5 @@ User-agent: *
 Allow: /
 
 Sitemap: {{ site.url }}/sitemap.xml
+
+# AI-readable site summary: {{ "/llms.txt" | absolute_url }}

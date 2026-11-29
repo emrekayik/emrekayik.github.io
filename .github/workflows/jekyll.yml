@@ -47,6 +47,9 @@ jobs:
       - name: Test Raindrop sync
         run: bundle exec ruby test/raindrop_sync_test.rb
 
+      - name: Test menu and animation behavior
+        run: node --test test/site_ui_test.mjs
+
       - name: Build with Jekyll
         run: bundle exec jekyll build
         env:

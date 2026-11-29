@@ -45,6 +45,35 @@
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/container-queries";
 
+/* Reserve the SVG's actual size before either responsive source loads. */
+.home-banner {
+  aspect-ratio: 1470 / 176;
+}
+.home-banner > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .home-banner {
+    aspect-ratio: 1030 / 176;
+  }
+}
+
+/* All six scenes use 200 columns, 100 rows and square cells. */
+.ascii-scene {
+  aspect-ratio: 2 / 1;
+}
+.ascii-scene > ascii-art {
+  position: absolute;
+  inset: 0;
+}
+.ascii-cat {
+  /* 56 monospace columns (0.6em), 15 rows (1.2em). */
+  min-width: 33.6em;
+  min-height: 18em;
+}
+
 @theme {
   /* Typography System */
   --font-sans:

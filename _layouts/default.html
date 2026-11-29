@@ -86,7 +86,7 @@
     id="context-area"
   >
     <div class="drawer drawer-end max-w-full overflow-x-clip w-full">
-      <input id="my-drawer" type="checkbox" class="drawer-toggle" aria-label="Menü çekmecesi" />
+      <input id="my-drawer" type="checkbox" class="drawer-toggle" tabindex="-1" aria-hidden="true" />
       <div class="drawer-content flex flex-col min-h-screen max-w-full overflow-x-clip w-full">
         {% include navbar.html %}
         <main
@@ -98,12 +98,14 @@
         {% include footer.html %}
       </div>
 
-      <div class="drawer-side z-[100] overflow-hidden overscroll-contain">
-        <label
-          for="my-drawer"
+      <div id="site-menu" role="dialog" aria-label="Site menüsü" aria-modal="true" aria-hidden="true" inert tabindex="-1" class="drawer-side z-[100] overflow-hidden overscroll-contain">
+        <button
+          type="button"
+          data-drawer-close
+          tabindex="-1"
           aria-label="Menüyü kapat"
           class="drawer-overlay"
-        ></label>
+        ></button>
         {% include sidebar.html %}
       </div>
     </div>
@@ -116,7 +118,7 @@
     ></script>
     <!-- End Cloudflare Web Analytics -->
 
-    <script type="module" src="https://ascii.rest/ascii.js"></script>
+    <script type="module" src="{{ '/assets/js/site-ui.mjs' | relative_url }}"></script>
     <script
       defer
       src="https://unpkg.com/tailwindcss-intersect@2.x.x/dist/observer.min.js"

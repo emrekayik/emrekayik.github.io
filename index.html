@@ -9,16 +9,20 @@ slug: index
 >
   <!-- <h1 class="antic-slab-regular">Merhaba, ben Emre!</h1> -->
 
-  <picture class="block w-full overflow-hidden my-4 not-prose">
+  <picture class="home-banner block w-full overflow-hidden my-4 not-prose">
     <!-- Mobile screens (< 640px) -->
     <source
       media="(max-width: 640px) and (prefers-color-scheme: dark)"
+      width="1030"
+      height="176"
       srcset="
         https://ascii.rest/banner/EMRE%20KAYIK%20..dark.svg?color=3fb950&speed=fast&tagline=AI%2C%20Web%2C%20Mobil%20ve%20Daha%20Fazlas%C4%B1...
       "
     />
     <source
       media="(max-width: 640px)"
+      width="1030"
+      height="176"
       srcset="
         https://ascii.rest/banner/EMRE%20KAYIK%20..svg?color=3fb950&speed=fast&tagline=AI%2C%20Web%2C%20Mobil%20ve%20Daha%20Fazlas%C4%B1...
       "
@@ -26,6 +30,8 @@ slug: index
     <!-- Tablet & Desktop screens (>= 641px) -->
     <source
       media="(prefers-color-scheme: dark)"
+      width="1470"
+      height="176"
       srcset="
         https://ascii.rest/banner/EMRE%20KAYIK%20..dark.svg?color=3fb950&speed=fast&font=wide&tagline=AI%2C%20Web%2C%20Mobil%20ve%20Daha%20Fazlas%C4%B1...&size=l
       "
@@ -36,22 +42,15 @@ slug: index
       src="https://ascii.rest/banner/EMRE%20KAYIK%20..svg?color=3fb950&speed=fast&font=wide&tagline=AI%2C%20Web%2C%20Mobil%20ve%20Daha%20Fazlas%C4%B1...&size=l"
       loading="eager"
       fetchpriority="high"
-      width="800"
-      height="160"
+      width="1470"
+      height="176"
     />
   </picture>
 
   <div
-    class="relative w-full my-6 overflow-hidden rounded-2xl border border-base-300/70 bg-base-200/50 shadow-sm transition-all duration-300 ease-in-out md:hover:scale-[1.01] md:hover:shadow-xl cursor-pointer select-none group not-prose"
-    x-data="{
-        items: ['saturn-rise', 'earthrise', 'jungle-falls', 'night-coast', 'ocean-sunset', 'alpine-dawn'],
-        randomItem: '',
-        init() {
-            this.randomItem = this.items[Math.floor(Math.random() * this.items.length)];
-        }
-    }"
+    class="ascii-scene relative w-full my-6 overflow-hidden rounded-2xl border border-base-300/70 bg-base-200/50 shadow-sm transition-all duration-300 ease-in-out md:hover:scale-[1.01] md:hover:shadow-xl cursor-pointer select-none group not-prose"
   >
-    <ascii-art :piece="randomItem" class="w-full block"></ascii-art>
+    <ascii-art data-ascii-pieces="saturn-rise earthrise jungle-falls night-coast ocean-sunset alpine-dawn" class="w-full block"></ascii-art>
   </div>
 
   <p>
