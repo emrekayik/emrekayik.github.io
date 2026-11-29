@@ -91,7 +91,7 @@ export default function nightCoast() {
         trees.push([x + hash(x, 2) * 1.2, (4 + hash(x, 3) * 7) * smooth(78, 56, x), 2 + hash(x, 4) * 1.6]);
     }
     const cottage = top(41);
-    // Terrain profiles and tree bases are independent of the row and time.
+    // Compute terrain profiles once per column/tree, not once per row/cell.
     const tops = Float64Array.from({ length: W }, (_, x) => top(x));
     const isles = Float64Array.from({ length: W }, (_, x) => HORIZON - 4.5 * Math.max(0, 1 - ((x - 180) / 26) ** 2) - 1.4 * fbm(x * 0.2, 9, 2, 0));
     for (const tree of trees) tree.push(top(tree[0]));
@@ -148,34 +148,6 @@ export default function nightCoast() {
     const haze = new Float32Array(N);
     for (let k = 0; k < W * HORIZON; k++)
         haze[k] = fbm((k % W) * 0.05, Math.floor(k / W) * 0.08, 3, 0);
-    // Cache only time-invariant lighting. Float64 retains the original precision;
-    // moving waves, clouds, stars and the lighthouse still update at 15 fps.
-    const moonDistance = new Float64Array(N), moonHalo = new Float64Array(N);
-    const cloudLight = new Float64Array(N), moonFace = new Float64Array(N);
-    const moonRoad = new Float64Array(N), lampRoad = new Float64Array(N);
-    const lampDistance = new Float64Array(N), lampGlow = new Float64Array(N);
-    for (let r = 0; r < H; r++) {
-        const y = r + 0.5;
-        for (let x = 0; x < W; x++) {
-            const k = r * W + x;
-            const dx = x + 0.5 - MOON[0], dy = y - MOON[1];
-            const dm = moonDistance[k] = Math.sqrt(dx * dx + dy * dy);
-            if (y < HORIZON && mat[k] === AIR) {
-                moonHalo[k] = Math.exp(-dm / 24) * 0.35 + Math.exp(-dm / 9) * 0.45;
-                cloudLight[k] = Math.exp(-dm / 30);
-                if (dm < 6) moonFace[k] = 0.86 + 0.14 * fbm(x * 0.5, y * 0.5, 2, 0);
-            }
-            if (y >= HORIZON) {
-                const roadW = 3 + (y - HORIZON) * 0.55;
-                moonRoad[k] = Math.exp(-(((x + 0.5 - MOON[0]) / roadW) ** 2));
-                const lw = 1.3 + (y - HORIZON) * 0.22;
-                lampRoad[k] = Math.exp(-(((x + 0.5 - LAMP_X) / lw) ** 2));
-            }
-            const bx = x + 0.5 - LAMP_X, by = y - (towerTop - 4);
-            const dl = lampDistance[k] = Math.sqrt(bx * bx + by * by);
-            lampGlow[k] = Math.exp(-dl / 14) * 0.12;
-        }
-    }
     // --- the clouds: heaps of noise that wrap, so they can drift forever ----
     const CW = 640;
     const cover = new Float32Array(CW * HORIZON);
@@ -209,11 +181,12 @@ export default function nightCoast() {
                 const y = r + 0.5;
                 const m = mat[k];
                 let cr = 0, cg = 0, cbl = 0, floor = 0.3, fade = 1;
-                const dm = moonDistance[k];
+                const dmx = x + 0.5 - MOON[0], dmy = y - MOON[1];
+                const dm = Math.sqrt(dmx * dmx + dmy * dmy);
                 if (y < HORIZON && m === AIR) {
                     // sky: deep navy up top to a hazy horizon, brighter round the moon
                     const v = y / HORIZON;
-                    const halo = moonHalo[k];
+                    const halo = Math.exp(-dm / 24) * 0.35 + Math.exp(-dm / 9) * 0.45;
                     const glowH = Math.pow(v, 3) * 0.24; // the horizon's last light
                     const veil = 0.85 + 0.3 * haze[r * W + x];
                     cr = (0.04 + 0.1 * v * v + glowH * 0.9) * veil + 0.3 * halo;
@@ -227,7 +200,7 @@ export default function nightCoast() {
                     const l = lit[i0] + (lit[i1] - lit[i0]) * fx;
                     if (dm < 6) {
                         // the moon, dimmed where cloud crosses it
-                        const face = moonFace[k];
+                        const face = 0.86 + 0.14 * fbm(x * 0.5, y * 0.5, 2, 0);
                         const a = (1 - c * 0.8) * smooth(6, 5, dm);
                         cr = mix(cr, 0.96 * face, a);
                         cg = mix(cg, 0.97 * face, a);
@@ -241,7 +214,7 @@ export default function nightCoast() {
                     if (c > 0.01) {
                         // shadow slate, through moonlit grey, to a silver rim near the moon;
                         // low cloud is lit from below by the horizon and stays hazy
-                        const near = cloudLight[k];
+                        const near = Math.exp(-dm / 30);
                         const b = clamp(l * (0.5 + 0.6 * near) + 0.25 * smooth(30, HORIZON, y));
                         const kr = b < 0.5 ? mix(0.1, 0.36, b * 2) : mix(0.36, 0.95, (b - 0.5) * 2);
                         const kg = b < 0.5 ? mix(0.13, 0.42, b * 2) : mix(0.42, 0.96, (b - 0.5) * 2);
@@ -261,13 +234,15 @@ export default function nightCoast() {
                     cg = (0.13 - 0.06 * v) * swell;
                     cbl = (0.28 - 0.12 * v) * swell;
                     // the moon's road: wider toward us, broken into glints
-                    const road = moonRoad[k];
+                    const roadW = 3 + (y - HORIZON) * 0.55;
+                    const road = Math.exp(-(((x + 0.5 - MOON[0]) / roadW) ** 2));
                     const glint = smooth(0.5, 0.8, w) * road;
                     cr += 0.95 * glint + 0.07 * road;
                     cg += 0.95 * glint + 0.09 * road;
                     cbl += 0.95 * glint + 0.15 * road;
                     // the lamp's reflection, warm, under the tower
-                    const refl = lampRoad[k] * smooth(0.45, 0.8, w) * (0.75 + 0.6 * flash);
+                    const lw = 1.3 + (y - HORIZON) * 0.22;
+                    const refl = Math.exp(-(((x + 0.5 - LAMP_X) / lw) ** 2)) * smooth(0.45, 0.8, w) * (0.75 + 0.6 * flash);
                     cr += refl;
                     cg += 0.72 * refl;
                     cbl += 0.32 * refl;
@@ -334,8 +309,8 @@ export default function nightCoast() {
                             cr += b, cg += b * 0.84, cbl += b * 0.5;
                         }
                     }
-                    const dl = lampDistance[k];
-                    const glow = Math.exp(-dl / (3.5 + 3 * flash)) * (0.5 + 0.6 * flash) + lampGlow[k];
+                    const dl = Math.sqrt(bx * bx + by * by);
+                    const glow = Math.exp(-dl / (3.5 + 3 * flash)) * (0.5 + 0.6 * flash) + Math.exp(-dl / 14) * 0.12;
                     cr += glow, cg += glow * 0.82, cbl += glow * 0.5;
                 }
                 // Dot size from brightness, dithered. Then the colour makes up what the
