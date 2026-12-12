@@ -1,0 +1,13 @@
+---
+layout: null
+permalink: /me/emre-kayik.vcf
+sitemap: false
+---
+BEGIN:VCARD
+VERSION:3.0
+N:Kayık;Emre;;;
+FN:{{ site.data.cv.contact.name }}
+TITLE:{{ site.data.cv.contact.title }}
+EMAIL;TYPE=INTERNET:{{ site.data.cv.contact.email }}
+URL:{{ site.data.cv.contact.website }}
+END:VCARD

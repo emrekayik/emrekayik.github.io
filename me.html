@@ -1,305 +1,139 @@
 ---
 layout: null
-title: Ben Emre
+title: Emre Kayık · Profil
 permalink: /me/
 ---
-
 <!doctype html>
-<html lang="tr" class="dark" data-theme="mytheme">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ page.title }} | {{ site.title }}</title>
-
-    <!-- Icons -->
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="{{ '/assets/icons/apple-touch-icon.png' | relative_url }}"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="{{ '/assets/icons/favicon-32x32.png' | relative_url }}"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="{{ '/assets/icons/favicon-16x16.png' | relative_url }}"
-    />
-    <link rel="manifest" href="{{ '/manifest.json' | relative_url }}" />
-    <meta name="theme-color" content="#08080c" />
-
-    {% seo %}
-
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- FontAwesome & Akar Icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <script src="https://unpkg.com/akar-icons-fonts"></script>
-
-    <!-- Tailwind CSS & DaisyUI -->
-    <link rel="stylesheet" href="{{ '/assets/css/app.css' | relative_url }}" />
-
-    <style>
-      /* Conic gradient rotation for avatar ring */
-      @keyframes pf-spin {
-        from {
-          transform: rotate(0deg);
-        }
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      .animate-spin-slow {
-        animation: pf-spin 8s linear infinite;
-      }
-      /* Motion fallback */
-      .pf-no-motion [data-item],
-      .pf-no-motion #pf-card {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-    </style>
-  </head>
-  <body
-    class="bg-[#08080c] text-white font-sans antialiased min-h-dvh flex items-center justify-center p-4 sm:p-6 relative overflow-hidden selection:bg-purple-500 selection:text-white"
-  >
-    <!-- Ambient Glow Background Blobs -->
-    <div
-      class="pf-glow absolute inset-0 pointer-events-none overflow-hidden z-0"
-      aria-hidden="true"
-    >
-      <div
-        class="pf-blob-1 absolute top-[10%] left-[8%] w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-purple-600/20 blur-[100px] transform-gpu"
-      ></div>
-      <div
-        class="pf-blob-2 absolute bottom-[8%] right-[8%] w-72 h-72 sm:w-88 sm:h-88 rounded-full bg-cyan-500/20 blur-[100px] transform-gpu"
-      ></div>
-      <div
-        class="pf-blob-3 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-pink-500/10 blur-[120px] transform-gpu"
-      ></div>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c6ddef">
+<title>{{ page.title }}</title>
+<link rel="icon" href="/assets/icons/favicon-32x32.png">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;color:#192b3a;font:16px system-ui,sans-serif;
+  background:linear-gradient(#c6ddef,#e4eff5 36%,#faf8f2 57%);
+}
+main{
+  width:min(100%,510px);margin:auto;min-height:100svh;
+  padding:max(12px,env(safe-area-inset-top)) 22px max(16px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;align-items:center
+}
+a,button{font:inherit;color:inherit;text-decoration:none;touch-action:manipulation}
+button{background:none;border:0;cursor:pointer;padding:0;min-height:44px;min-width:44px}
+header,.mail,nav,.controls,.action{display:flex;align-items:center}
+header{width:100%;justify-content:space-between;font-size:15px}
+header a{padding:12px 0;font-weight:550}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+h1{font:500 clamp(42px,11vw,56px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:0}
+p{font-size:15px;margin:7px 0 0;color:#46576a}
+.scene{position:relative;flex:1;width:100%;display:grid;min-height:210px;margin:6px 0}
+#art{position:relative;width:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#art:active{cursor:grabbing}
+canvas{position:absolute;inset:0;pointer-events:none}
+.controls{position:absolute;bottom:0;right:0;flex-direction:column;color:#526474}
+.controls[hidden],.scene:has(#art[hidden]){display:none}
+main:has(#art[hidden]) h1{margin-top:auto}
+.controls svg{width:18px}
+.action{
+  justify-content:center;gap:10px;min-height:54px;width:min(100%,335px);
+  background:#192b3a;color:white;border-radius:14px;font-weight:550;margin:24px 0 6px
+}
+.mail{font-size:15px;position:relative}
+.mail a{padding:12px 0}
+#copy{position:absolute;left:100%;color:#526474}
+#copy svg{width:17px}
+nav{flex-wrap:wrap;justify-content:center;column-gap:clamp(12px,4vw,22px);border-top:1px solid #192b3a24;width:100%;margin-top:18px;padding-top:7px}
+nav a{padding:14px 0;font-size:14px}
+a:hover,button:hover{color:#02649a}
+.action:hover{background:#275374;color:white}
+[role=status]{font-size:13px;overflow-wrap:anywhere}
+@media(max-height:670px){.action{margin-top:14px}nav{margin-top:6px}}
+@media(max-width:365px){nav a,.mail{font-size:13px}}
+</style>
+</head>
+<body>
+{% assign person = site.data.cv.contact %}
+<main>
+  <header>
+    <a href="{{ person.website }}">@emrekayik</a>
+    <button hidden aria-label="Profili paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg></button>
+  </header>
+  <div class="scene">
+    <button id="art" aria-label="Kediyi sev" hidden></button>
+    <div class="controls" hidden>
+      <button id="new" title="Tüy rengini değiştir" aria-label="Tüy rengini değiştir">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8A9 9 0 0 0 4 7M4 3v5h5M4 16a9 9 0 0 0 16 1m0 4v-5h-5"/></svg>
+      </button>
+      <button id="save" title="Kedi görselini kaydet" aria-label="Kedi görselini kaydet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      </button>
     </div>
-
-    <!-- Profile Card -->
-    <main
-      class="relative z-10 w-full max-w-sm sm:max-w-md mx-auto my-auto p-6 sm:p-8 rounded-4xl bg-linear-to-b from-white/8 to-white/2 backdrop-blur-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8),inset_0_1px_0_0_rgba(255,255,255,0.1)] flex flex-col items-center opacity-0"
-      id="pf-card"
-    >
-      <!-- Avatar with Glowing Animated Ring -->
-      <div
-        class="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center"
-        data-item
-      >
-        <!-- Glow effect -->
-        <div
-          class="absolute -inset-2 rounded-full bg-linear-to-tr from-purple-500/30 via-cyan-400/20 to-pink-500/30 blur-md pointer-events-none"
-        ></div>
-
-        <!-- Rotating Gradient Ring -->
-        <div
-          class="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#a855f7,#22d3ee,#ec4899,#a855f7)] animate-spin-slow"
-        ></div>
-
-        <!-- Avatar Image -->
-        <img
-          class="relative w-[calc(100%-5px)] h-[calc(100%-5px)] rounded-full object-cover bg-neutral-900 border border-black/40 z-[1]"
-          src="https://github.com/emrekayik.png?size=200"
-          alt="Emre Kayık"
-          width="200"
-          height="200"
-          loading="eager"
-          onerror="this.src = 'https://avatars.githubusercontent.com/u/0?v=4'"
-        />
-
-        <!-- Online Status Badge -->
-        <span class="absolute bottom-1 right-1 z-[2] flex h-4 w-4">
-          <span
-            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
-          ></span>
-          <span
-            class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-[#0e0e14]"
-          ></span>
-        </span>
-      </div>
-
-      <!-- User Information (from _data/cv.yml or _config.yml) -->
-      <h1
-        class="text-xl sm:text-2xl font-bold tracking-tight text-white mt-4 text-center"
-        data-item
-      >
-        {{ site.data.cv.contact.name | default: site.author.name | default: "Emre Kayık" }}
-      </h1>
-      <p
-        class="text-xs sm:text-sm text-white/50 tracking-wide mt-1 text-center"
-        data-item
-      >
-        @{{ site.twitter.username | default: "emrekayik" }} · {{ site.data.cv.contact.title | default: "Geliştirici & Tasarımcı" }}
-      </p>
-
-      <!-- Social / Bio Links (driven by _data/social.yml) -->
-      <nav
-        class="w-full flex flex-col gap-2.5 sm:gap-3 mt-6"
-        aria-label="Sosyal Medya Bağlantıları"
-      >
-        {% for item in site.data.social %}
-          {% assign key = item[0] %}
-          {% assign social = item[1] %}
-          {% if social.url %}
-            {% case key %}
-              {% when 'github' %}
-                {% assign hover_style = "hover:bg-purple-500/10 hover:border-purple-500/30" %}
-                {% assign icon_style = "group-hover:bg-purple-500/20 group-hover:text-purple-300" %}
-                {% assign arrow_style = "group-hover:text-purple-300" %}
-              {% when 'x' %}
-                {% assign hover_style = "hover:bg-sky-500/10 hover:border-sky-500/30" %}
-                {% assign icon_style = "group-hover:bg-sky-500/20 group-hover:text-sky-300" %}
-                {% assign arrow_style = "group-hover:text-sky-300" %}
-              {% when 'linkedin' %}
-                {% assign hover_style = "hover:bg-blue-500/10 hover:border-blue-500/30" %}
-                {% assign icon_style = "group-hover:bg-blue-500/20 group-hover:text-blue-300" %}
-                {% assign arrow_style = "group-hover:text-blue-300" %}
-              {% when 'instagram' %}
-                {% assign hover_style = "hover:bg-pink-500/10 hover:border-pink-500/30" %}
-                {% assign icon_style = "group-hover:bg-pink-500/20 group-hover:text-pink-300" %}
-                {% assign arrow_style = "group-hover:text-pink-300" %}
-              {% when 'web' %}
-                {% assign hover_style = "hover:bg-emerald-500/10 hover:border-emerald-500/30" %}
-                {% assign icon_style = "group-hover:bg-emerald-500/20 group-hover:text-emerald-300" %}
-                {% assign arrow_style = "group-hover:text-emerald-300" %}
-              {% when 'mail' %}
-                {% assign hover_style = "hover:bg-amber-500/10 hover:border-amber-500/30" %}
-                {% assign icon_style = "group-hover:bg-amber-500/20 group-hover:text-amber-300" %}
-                {% assign arrow_style = "group-hover:text-amber-300" %}
-              {% else %}
-                {% assign hover_style = "hover:bg-primary/10 hover:border-primary/30" %}
-                {% assign icon_style = "group-hover:bg-primary/20 group-hover:text-primary" %}
-                {% assign arrow_style = "group-hover:text-primary" %}
-            {% endcase %}
-
-            <a
-              class="group relative flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/[0.03] {{ hover_style }} border border-white/10 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] overflow-hidden"
-              data-item
-              href="{{ social.url | relative_url }}"
-              {% if social.url contains 'http' %}target="_blank" rel="noopener"{% endif %}
-            >
-              <span
-                class="w-10 h-10 rounded-xl bg-white/[0.06] {{ icon_style }} text-white/80 flex items-center justify-center transition-all duration-300 group-hover:scale-105 shrink-0"
-                aria-hidden="true"
-              >
-                <i class="{{ social.icon | default: 'ai-globe' }} text-xl"></i>
-              </span>
-              <span class="flex flex-col min-w-0 text-left">
-                <span class="text-sm font-medium text-white/90 group-hover:text-white transition-colors">
-                  {{ social.name }}
-                </span>
-                <span class="text-xs text-white/40 group-hover:text-white/60 transition-colors truncate">
-                  {{ social.handle }}
-                </span>
-              </span>
-              <span
-                class="ml-auto text-white/30 {{ arrow_style }} group-hover:translate-x-1 transition-all duration-300 shrink-0"
-                aria-hidden="true"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="16"
-                  height="16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 12h14M13 5l7 7-7 7" />
-                </svg>
-              </span>
-            </a>
-          {% endif %}
-        {% endfor %}
-      </nav>
-
-      <!-- Footer / Sub text -->
-      <div
-        class="mt-6 text-center text-xs text-white/40 flex items-center justify-center gap-2"
-        data-item
-      >
-        <span>© {{ "now" | date: "%Y" }} {{ site.data.cv.contact.name | default: site.author.name | default: "Emre Kayık" }}</span>
-      </div>
-    </main>
-
-    <!-- Motion.js Animations -->
-    <script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
-    <script>
-      (function () {
-        var reduce = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
-
-        if (!window.Motion || reduce) {
-          document.documentElement.classList.add("pf-no-motion");
-          var card = document.getElementById("pf-card");
-          if (card) card.style.opacity = "1";
-          document.querySelectorAll("[data-item]").forEach(function (el) {
-            el.style.opacity = "1";
-            el.style.transform = "none";
-          });
-          return;
-        }
-
-        var { animate } = Motion;
-
-        /* 1) Card entrance */
-        animate(
-          "#pf-card",
-          { opacity: [0, 1], scale: [0.95, 1], y: [10, 0] },
-          { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-        );
-
-        /* 2) Staggered item entrance */
-        document
-          .querySelectorAll("#pf-card [data-item]")
-          .forEach(function (el, i) {
-            animate(
-              el,
-              { opacity: [0, 1], y: [16, 0] },
-              {
-                type: "spring",
-                stiffness: 260,
-                damping: 24,
-                delay: 0.15 + i * 0.05,
-              },
-            );
-          });
-
-        /* 3) Ambient Blobs floating */
-        animate(
-          ".pf-blob-1",
-          { x: [0, 50, -25, 0], y: [0, -35, 25, 0], scale: [1, 1.1, 0.95, 1] },
-          { duration: 18, repeat: Infinity, ease: "easeInOut" },
-        );
-        animate(
-          ".pf-blob-2",
-          { x: [0, -40, 25, 0], y: [0, 35, -20, 0], scale: [1, 0.92, 1.08, 1] },
-          { duration: 22, repeat: Infinity, ease: "easeInOut" },
-        );
-        animate(
-          ".pf-blob-3",
-          { scale: [0.9, 1.15, 0.9] },
-          { duration: 15, repeat: Infinity, ease: "easeInOut" },
-        );
-      })();
-    </script>
-  </body>
+  </div>
+  <h1>{{ person.name }}</h1>
+  <p>{{ person.title | replace: '|', 've' }}</p>
+  <a class="action" href="/me/emre-kayik.vcf">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M19 7v6m-3-3h6"/></svg>Kişilere ekle
+    </a>
+  <div class="mail">
+    <a href="mailto:{{ person.email }}">{{ person.email }}</a>
+    <button id="copy" aria-label="E-postayı kopyala" title="E-postayı kopyala">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>
+    </button>
+  </div>
+  <small role="status"></small>
+  <nav aria-label="Çalışmalar ve sosyal medya">
+    <a href="{{ person.website }}/projeler/">Projeler</a>
+    <a href="{{ site.data.social.github.url }}">GitHub</a>
+    <a href="{{ site.data.social.linkedin.url }}">LinkedIn</a>
+    <a href="{{ site.data.social.instagram.url }}">Instagram</a>
+    <a href="{{ site.data.social.x.url }}">X</a>
+  </nav>
+</main>
+<script>
+const copy=document.querySelector('#copy')
+copy.onclick=async()=>{
+  const email={{ person.email | jsonify }}
+  try{
+    await navigator.clipboard.writeText(email)
+    const status=document.querySelector('[role=status]')
+    status.textContent='E-posta kopyalandı.'
+    setTimeout(()=>status.textContent='',2000)
+  }catch{
+    const status=document.querySelector('[role=status]')
+    status.textContent=email
+    const range=document.createRange()
+    range.selectNodeContents(status)
+    const selection=window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    if(document.execCommand('copy')){
+      selection.removeAllRanges()
+      status.textContent='E-posta kopyalandı.'
+    }
+  }
+}
+const button=document.querySelector('header button')
+if(navigator.share || navigator.clipboard){
+  button.hidden=false
+  button.onclick=async()=>{
+    const url={{ '/me/' | absolute_url | jsonify }}
+    const status=document.querySelector('[role=status]')
+    try{
+      if(navigator.share)await navigator.share({title:document.title,url})
+      else{
+        await navigator.clipboard.writeText(url)
+        status.textContent='Profil bağlantısı kopyalandı.'
+      }
+    }catch(e){
+      if(e.name!=='AbortError')status.textContent=url
+    }
+  }
+}
+</script>
+<script type="module" src="/assets/js/me.mjs?v=9"></script>
+</body>
 </html>

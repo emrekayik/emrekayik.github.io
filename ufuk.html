@@ -1,0 +1,228 @@
+---
+layout: null
+permalink: /ufuk/
+sitemap: false
+---
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Disket Arşivi — Emre Kayık</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101113;color:#f5f4eb;font:15px system-ui;--ink:#d1fa72}
+main{min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 42%,#303237,transparent 62%)}
+header,footer,nav,.tools{display:flex;align-items:center;gap:20px}
+header,footer,.tools{justify-content:space-between;margin:0 5vw;padding:20px 0}
+header{border-bottom:1px solid #ffffff29}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--ink)}
+b{font-size:19px;letter-spacing:-.7px}
+b:before{content:'///';color:var(--ink);margin-right:10px}
+small,.tools,button,select,input{font:13px monospace}
+input,select,button{background:#191b1e;border:1px solid #494a50;color:inherit;padding:11px;border-radius:6px;min-width:0}
+input{width:150px}
+button,select{cursor:pointer}
+button:hover,#open{background:var(--ink);color:#101113}
+#stage{position:relative;flex:1;min-height:310px;touch-action:pan-y;cursor:grab;overflow:hidden}
+#stage:active{cursor:grabbing}
+canvas{position:absolute;inset:0}
+#hint{text-align:center;color:#aaa;display:block;padding:14px 0}
+footer{border-top:1px solid #ffffff29;min-height:165px}
+h1{font-size:clamp(28px,4vw,60px);letter-spacing:-.05em;margin:6px 0;line-height:1}
+p{margin:10px 0;color:#c4c5c9;max-width:64ch}
+#meta{color:var(--ink)}
+#open{display:inline-block;padding:14px 19px;border-radius:6px;font-weight:600;white-space:nowrap}
+#open:hover{filter:brightness(1.15)}
+nav{gap:10px}
+footer button{font-size:20px;width:48px}
+@media(max-width:700px){
+footer{align-items:start;flex-direction:column;gap:6px}
+footer nav{width:100%}
+#open{margin-left:auto}
+.tools{gap:6px;padding:10px 0}
+header nav{font-size:13px}
+input,select{width:31vw;padding:9px}
+small,.tools{font-size:11px}
+#stage{min-height:280px}
+}
+</style>
+<main>
+<header><a href="/"><b>Emre Kayık</b></a><nav><a href="/me/">Hakkımda</a><a href="/blog/">Yazılar</a></nav></header>
+<div class="tools"><span id="count"></span><nav><input type="search" placeholder="Proje ara" aria-label="Proje ara"><select aria-label="Teknoloji"><option value="">Tümü</option></select></nav></div>
+<div id="stage"></div>
+<small id="hint">Sürükle veya ← → ile gez · Diskete dokunarak aç</small>
+<footer>
+<section aria-live="polite"><small id="meta"></small><h1></h1><p></p></section>
+<nav><button id="prev" aria-label="Önceki proje">←</button><button id="next" aria-label="Sonraki proje">→</button><a id="open">Projeyi aç ↗</a></nav>
+</footer>
+</main>
+<script type="module">
+const projects = [
+{% assign list = site.projects | sort: 'date' | reverse %}
+{% for p in list %}
+[{{ p.title | jsonify }},{{ p.excerpt | strip_html | normalize_whitespace | truncate: 110 | jsonify }},{{ p.url | relative_url | jsonify }}, "{{ p.date | date: '%Y' }}", {{ p.tags | jsonify }}],
+{% endfor %}
+]
+const $=s=>document.querySelector(s)
+const stage=$('#stage'), search=$('input'), filter=$('select')
+const lower=s=>s.toLocaleLowerCase('tr')
+const tags=new Map(projects.flatMap(p=>p[4]||[]).map(t=>[t.toLowerCase(),t]))
+for(const [key,value] of [...tags].sort())filter.add(new Option(value,key))
+let list=projects, target=0, position=0
+const wrap=i=>(i%list.length+list.length)%list.length
+function show(){
+  const i=wrap(target), p=list[i]
+  $('#count').textContent=p?'DISK '+String(i+1).padStart(2,'0')+' / '+list.length:'0 sonuç'
+  $('h1').textContent=p?.[0]||'Proje bulunamadı'
+  $('p').textContent=p?.[1]||'Aramayı veya filtreyi değiştir.'
+  $('#meta').textContent=p?[p[3],...(p[4]||[])].join(' / '):''
+  $('#open').style.display=p?'':'none'
+  $('#open').href=p?.[2]||'#'
+  for(const button of document.querySelectorAll('button'))button.disabled=list.length<2
+}
+search.oninput=filter.onchange=()=>{
+  list=projects.filter(p=>lower(p[0]+' '+p[1]).includes(lower(search.value.trim()))&&
+    (!filter.value||p[4]?.some(t=>t.toLowerCase()===filter.value)))
+  position=target=0
+  show()
+}
+function step(d){
+  if(list.length>1){target+=d;show()}
+}
+$('#prev').onclick=()=>step(-1)
+$('#next').onclick=()=>step(1)
+window.onkeydown=e=>{
+  if(e.target.matches('input,select,button,a'))return
+  if(e.key==='ArrowLeft')step(-1)
+  if(e.key==='ArrowRight')step(1)
+  if(e.key==='Enter'&&list.length)$('#open').click()
+}
+show()
+try{
+  const T=await import('/assets/js/three.module.min.js')
+  const scene=new T.Scene(), camera=new T.PerspectiveCamera(35,1,.1,50)
+  const renderer=new T.WebGLRenderer({alpha:true,antialias:true})
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+  stage.append(renderer.domElement)
+  scene.add(new T.HemisphereLight(0xffffff,0x9186bc,1.6))
+  const light=new T.DirectionalLight(0xfff6df,2.4)
+  light.position.set(4,6,5)
+  scene.add(light)
+  const palette=['#c7ff65','#ff784c','#aa99ff','#6ae4ff','#ff94bb','#ffcf58']
+  function sticker(p){
+    const c=document.createElement('canvas')
+    c.width=768;c.height=448
+    const g=c.getContext('2d'), n=projects.indexOf(p)
+    g.fillStyle=palette[n%6];g.fillRect(0,0,768,448)
+    g.fillStyle=g.strokeStyle='#151519'
+    g.font='bold 27px monospace'
+    g.fillText('EK / '+p[3]+'                           '+String(n+1).padStart(2,'0'),32,48)
+    g.fillRect(32,68,704,4)
+    g.font='bold 95px sans-serif';g.fillText(p[0],28,173,700)
+    g.font='26px monospace';g.fillText((p[4]||[]).join(' + '),32,220,700)
+    g.lineWidth=4
+    for(let j=0;j<21;j++){
+      g.beginPath()
+      for(let x=32;x<738;x+=2){
+        const y=264+j*7+Math.sin(x*.012+n+j*.12)*19+Math.sin(x*(n%7+2)*.009+j*.22)*14
+        g.lineTo(x,y)
+      }
+      g.stroke()
+    }
+    const texture=new T.CanvasTexture(c)
+    texture.colorSpace=T.SRGBColorSpace
+    texture.anisotropy=4
+    return texture
+  }
+  const box=new T.BoxGeometry(), plane=new T.PlaneGeometry(2.52,1.47)
+  const plastic=new T.MeshStandardMaterial({color:0x30323a})
+  const black=new T.MeshStandardMaterial({color:0x080911})
+  const metal=new T.MeshStandardMaterial({color:0xc5c6ce,metalness:.42,roughness:.38})
+  function disk(){
+    const group=new T.Group()
+    function part(x,y,z,w,h,d,mat){
+      const mesh=new T.Mesh(box,mat)
+      mesh.scale.set(w,h,d);mesh.position.set(x,y,z);group.add(mesh)
+    }
+    part(0,0,0,3,3.07,.20,plastic)
+    part(0,.95,.11,1.98,1.15,.03,black)
+    part(-.11,1,.14,1.6,1.06,.04,metal)
+    part(.39,1,.165,.31,.84,.02,black)
+    for(const x of [-1.35,1.35])part(x,-1.29,.11,.15,.18,.02,black)
+    for(let i=0;i<8;i++)part(-.78+i*.045,.66,.166,.014,.2,.01,plastic)
+    const label=new T.Mesh(plane,new T.MeshBasicMaterial())
+    label.position.set(0,-.54,.115)
+    group.add(label)
+    scene.add(group)
+    return {group,label}
+  }
+  const disks=Array.from({length:7},disk)
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  let drag=null, tiltX=0, tiltY=0
+  new ResizeObserver(()=>{
+    const w=stage.clientWidth,h=stage.clientHeight
+    camera.aspect=w/h
+    camera.position.z=Math.max(6.3,7.3/camera.aspect)
+    camera.updateProjectionMatrix()
+    renderer.setSize(w,h)
+  }).observe(stage)
+  stage.onpointerdown=e=>{
+    stage.setPointerCapture(e.pointerId)
+    drag={x:e.clientX,start:position}
+  }
+  stage.onpointermove=e=>{
+    const r=stage.getBoundingClientRect()
+    tiltX=(e.clientX-r.left)/r.width-.5
+    tiltY=(e.clientY-r.top)/r.height-.5
+    if(drag&&list.length>1){
+      position=drag.start+(drag.x-e.clientX)/Math.min(280,r.width*.6)
+      target=Math.round(position)
+      show()
+    }
+  }
+  stage.onpointerleave=()=>{tiltX=tiltY=0}
+  stage.onpointercancel=()=>drag=null
+  stage.onpointerup=e=>{
+    if(!drag)return
+    const click=Math.abs(e.clientX-drag.x)<6
+    drag=null
+    if(!click||!list.length)return
+    const r=stage.getBoundingClientRect(), ray=new T.Raycaster()
+    ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
+    const hit=ray.intersectObjects(disks.filter(d=>d.group.visible).map(d=>d.group),true)[0]
+    if(!hit)return
+    const id=hit.object.parent.userData.id
+    if(id===target)$('#open').click()
+    else step(id-target)
+  }
+  renderer.setAnimationLoop(t=>{
+    if(!drag)position+=(target-position)*(reduced?1:.13)
+    const center=Math.round(position)
+    for(let j=-3;j<=3;j++){
+      const id=center+j, d=id-position, a=Math.abs(d)
+      const {group,label}=disks[(id%7+7)%7]
+      group.visible=list.length>0&&(list.length>1||j===0)
+      if(!group.visible)continue
+      const p=list[wrap(id)]
+      group.userData.id=id
+      if(group.userData.project!==p){
+        group.userData.project=p
+        label.material.map?.dispose()
+        label.material.map=sticker(p)
+        label.material.needsUpdate=true
+      }
+      const focus=Math.max(0,1-a)
+      group.position.set(d*2.45,reduced?0:focus*.055*Math.sin(t*.0016),-Math.min(a,1)*1.5-a*.45)
+      group.rotation.set(reduced?0:tiltY*focus*.42,-Math.tanh(d*2)*.95+(reduced?0:tiltX*focus*.52),-.045*d)
+    }
+    renderer.render(scene,camera)
+  })
+}catch(error){
+  stage.hidden=true
+  $('#hint').textContent='Projeleri ok tuşlarıyla gezebilirsin.'
+  console.warn(error)
+}
+</script>
+</html>

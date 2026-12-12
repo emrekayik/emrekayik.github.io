@@ -1,7 +1,7 @@
 ---
 layout: project
 title: needle_tr
-repo: https://github.com/emrekayik/needle_tr
+repo: https://github.com/emrekayik/needle-tr
 date: 2026-09-28
 tags: ["python", "AI", "opensource", "LLM"]
 ---
